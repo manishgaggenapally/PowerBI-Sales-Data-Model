@@ -1,0 +1,7 @@
+role 'Regional Access'
+	modelPermission: read
+
+	tablePermission dim_customer = [region_name]  = LOOKUPVALUE(security[region],security[user_email],USERPRINCIPALNAME())
+
+	annotation PBI_Id = 512bbc8ba4f4491693755bd19884d5c8
+
