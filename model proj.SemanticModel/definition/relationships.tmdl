@@ -1,0 +1,104 @@
+relationship 1b194c4c-5501-892d-9618-210eea10318b
+	fromColumn: fact_sales.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship 1283be28-c8bb-628f-1463-c148afc4c1ae
+	fromColumn: fact_sales.product_key
+	toColumn: dim_product.product_key
+
+relationship fc782e39-4dd6-c4fa-5528-3a78750ba31d
+	fromColumn: fact_sales.flag_key
+	toColumn: dim_order_flags.flag_key
+
+relationship 767ae4eb-6699-7d69-f9c2-7cc99c78c694
+	fromColumn: fact_sales.ship_to_city_key
+	toColumn: dim_geo.geo_key
+
+relationship e23b518f-f529-f755-067d-c9e2fb70bf48
+	isActive: false
+	fromColumn: fact_sales.bill_to_city_key
+	toColumn: dim_geo.geo_key
+
+relationship AutoDetected_9c97ea71-7537-4a23-90c8-dc54d6a5020f
+	fromColumn: fact_inventory.product_key
+	toColumn: dim_product.product_key
+
+relationship 0df09c3a-e555-4999-b1a8-2ea56417f788
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_campaign.start_date
+	toColumn: LocalDateTable_5445d3a1-4d9e-4a2c-b19d-03cf9598d4a5.Date
+
+relationship d7d36356-eb8e-4a32-a99e-9570e4cbe7db
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_campaign.end_date
+	toColumn: LocalDateTable_5be2038a-c88f-4db4-8f02-881709945cdb.Date
+
+relationship AutoDetected_37c22e13-2d52-4732-be1d-19fa7681ca00
+	fromColumn: fact_promotion_coverage.product_key
+	toColumn: dim_product.product_key
+
+relationship AutoDetected_410d91a8-62f5-4423-9da5-8e13be54a8d8
+	fromColumn: fact_campaign_spend.campaign_key
+	toColumn: dim_campaign.campaign_key
+
+relationship AutoDetected_83d6ec5b-2266-4c94-9958-fa664fe28de4
+	fromColumn: fact_promotion_coverage.campaign_key
+	toColumn: dim_campaign.campaign_key
+
+relationship AutoDetected_134d4f0f-3e4c-4a32-aff9-b2b303ae9283
+	fromColumn: fact_order_process.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship AutoDetected_b3c71169-e9a4-4801-8b89-40b7ae3bf3d7
+	fromColumn: dim_customer.region_name
+	toColumn: security.region
+
+relationship 9c671997-7d9f-4d9f-bac9-bcd61ea6f534
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.Date
+	toColumn: LocalDateTable_1cebe299-a59d-4489-a020-8650498ec7bb.Date
+
+relationship aac526de-38d0-263d-f390-9894ce91ba7e
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fact_sales_targets.date
+	toColumn: dim_date.Date
+
+relationship 5b09eb8b-55ee-938a-5a32-d811237f44a9
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fact_campaign_spend.date
+	toColumn: dim_date.Date
+
+relationship b02a42db-cd44-92e7-a3f1-572b01d796f0
+	fromColumn: fact_inventory.month
+	toColumn: dim_date.Date
+
+relationship 77657a5f-c3d4-2f85-3845-b7ff6ebedcf6
+	fromColumn: fact_sales.order_date
+	toColumn: dim_date.Date
+
+relationship 71f4a7c0-3287-ac65-42ac-f40cacb73adb
+	fromColumn: fact_order_process.order_date
+	toColumn: dim_date.Date
+
+relationship 81c88373-03bc-7578-096f-8fda5045d4bd
+	isActive: false
+	fromColumn: fact_order_process.pay_date
+	toColumn: dim_date.Date
+
+relationship 7c4384a7-97aa-afc6-cb8e-b1cfaca491a9
+	isActive: false
+	fromColumn: fact_order_process.ship_date
+	toColumn: dim_date.Date
+
+relationship b73e565a-2128-64b7-4f4d-06f5d09b8f95
+	isActive: false
+	fromColumn: fact_order_process.invoice_date
+	toColumn: dim_date.Date
+
+relationship b74a41c8-2ae7-af66-214c-57405e8f8a53
+	isActive: false
+	fromColumn: fact_order_process.delivery_date
+	toColumn: dim_date.Date
+
