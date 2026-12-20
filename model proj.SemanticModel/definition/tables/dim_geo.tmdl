@@ -1,0 +1,46 @@
+table dim_geo
+	lineageTag: 11706eb3-ae15-494e-8647-6dd9144c9cf1
+
+	column geo_key
+		dataType: int64
+		formatString: 0
+		lineageTag: edfd8f8e-08e4-478d-83d8-9f40f4a920f1
+		summarizeBy: none
+		sourceColumn: geo_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_name
+		dataType: string
+		lineageTag: 941afeb8-d2a6-4893-8087-7d4adbc41a6b
+		summarizeBy: none
+		sourceColumn: city_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_name
+		dataType: string
+		lineageTag: 801bef52-4817-4942-a2de-651aa5ad9c68
+		summarizeBy: none
+		sourceColumn: region_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_geo = m
+		mode: import
+		queryGroup: 02_Dimensions
+		source =
+				let
+				    Source = cities,
+				    #"Removed Duplicates" = Table.Distinct(Source, {"CityName"}),
+				    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates", "Index", 1, 1, Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Index",{{"Index", "geo_key"}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Renamed Columns",{"geo_key", "CityName", "RegionName"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Reordered Columns",{{"CityName", "city_name"}, {"RegionName", "region_name"}})
+				in
+				    #"Renamed Columns1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
